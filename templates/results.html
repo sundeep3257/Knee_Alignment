@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Knee Alignment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Results</h1>
+        
+        <div class="results-container">
+            <div class="results-images">
+                <div class="results-image-small">
+                    <h2 class="section-title">Detected Landmarks</h2>
+                    <img src="{{ url_for('static', filename=image_path) }}" alt="Annotated X-ray with detected landmarks">
+                </div>
+                <div class="results-image">
+                    <h2 class="section-title">Alignment Lines</h2>
+                    <img src="{{ url_for('static', filename=lines_image_path) }}" alt="X-ray with alignment lines">
+                </div>
+            </div>
+            
+            <div class="angles-section">
+                <h2 class="section-title">Alignment Angles</h2>
+                <div class="angles-grid">
+                    <div class="angle-card">
+                        <div class="angle-label">FTA</div>
+                        <div class="angle-value">
+                            {{ "%.2f"|format(angles.FTA) }}<span class="angle-unit">°</span>
+                        </div>
+                        <div style="font-size: 0.85em; color: var(--light-peach); margin-top: 8px;">
+                            Anatomic Femorotibial Angle
+                        </div>
+                    </div>
+                    
+                    <div class="angle-card">
+                        <div class="angle-label">JLCA</div>
+                        <div class="angle-value">
+                            {{ "%.2f"|format(angles.JLCA) }}<span class="angle-unit">°</span>
+                        </div>
+                        <div style="font-size: 0.85em; color: var(--light-peach); margin-top: 8px;">
+                            Joint Line Convergence Angle
+                        </div>
+                    </div>
+                    
+                    <div class="angle-card">
+                        <div class="angle-label">LDFA</div>
+                        <div class="angle-value">
+                            {{ "%.2f"|format(angles.LDFA) }}<span class="angle-unit">°</span>
+                        </div>
+                        <div style="font-size: 0.85em; color: var(--light-peach); margin-top: 8px;">
+                            Lateral Distal Femoral Angle
+                        </div>
+                    </div>
+                    
+                    <div class="angle-card">
+                        <div class="angle-label">MPTA</div>
+                        <div class="angle-value">
+                            {{ "%.2f"|format(angles.MPTA) }}<span class="angle-unit">°</span>
+                        </div>
+                        <div style="font-size: 0.85em; color: var(--light-peach); margin-top: 8px;">
+                            Medial Proximal Tibial Angle
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-btn">Analyze Another X-Ray</a>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing - Knee Alignment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="loading-container">
+            <h1>Processing Your X-Ray</h1>
+            <p class="subtitle">Please wait while we analyze your knee X-ray...</p>
+            
+            <div class="loading-spinner"></div>
+            
+            <div class="progress-container">
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+            
+            <div class="status-text" id="statusText">Initializing analysis...</div>
+        </div>
+    </div>
+
+    <script>
+        let progressInterval;
+        
+        function checkStatus() {
+            fetch('{{ url_for("status") }}')
+                .then(response => response.json())
+                .then(data => {
+                    const progress = data.progress || 0;
+                    const status = data.status || 'pending';
+                    
+                    // Update progress bar
+                    document.getElementById('progressBar').style.width = progress + '%';
+                    document.getElementById('progressText').textContent = progress + '%';
+                    
+                    // Update status text
+                    let statusMessage = 'Processing...';
+                    if (status === 'processing') {
+                        if (progress < 30) {
+                            statusMessage = 'Segmenting bones...';
+                        } else if (progress < 60) {
+                            statusMessage = 'Detecting landmarks...';
+                        } else if (progress < 90) {
+                            statusMessage = 'Computing angles...';
+                        } else {
+                            statusMessage = 'Finalizing results...';
+                        }
+                    } else if (status === 'complete') {
+                        statusMessage = 'Analysis complete!';
+                        clearInterval(progressInterval);
+                        setTimeout(() => {
+                            window.location.href = '{{ url_for("results") }}';
+                        }, 500);
+                    } else if (status === 'error') {
+                        statusMessage = 'Error: ' + (data.error || 'Unknown error');
+                        clearInterval(progressInterval);
+                        setTimeout(() => {
+                            window.location.href = '{{ url_for("results") }}';
+                        }, 2000);
+                    }
+                    
+                    document.getElementById('statusText').textContent = statusMessage;
+                })
+                .catch(error => {
+                    console.error('Error checking status:', error);
+                });
+        }
+        
+        // Start checking status every 500ms
+        progressInterval = setInterval(checkStatus, 500);
+        
+        // Check immediately
+        checkStatus();
+    </script>
+</body>
+</html>
+
