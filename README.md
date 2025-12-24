@@ -7,7 +7,7 @@ A Flask web application for automated knee X-ray analysis that detects anatomica
 - Upload NIfTI format knee X-ray images (.nii or .nii.gz)
 - Select left or right knee
 - Visualized results with detected landmarks
-- Calculated alignment angles (FTA, JLCA, LDFA, MPTA)
+- Calculated alignment angles (aFTA, JLCA, aLDFA, aMPTA)
 
 ## Setup Instructions
 
@@ -47,5 +47,6 @@ KneeAlignment/
 ## Notes
 
 - Maximum file upload size is 100MB
+
 
 
